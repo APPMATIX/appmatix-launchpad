@@ -1,47 +1,49 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { particles } from "@/lib/particles/bus";
+import { SplitReveal } from "./fx/Text";
+import { Magnetic, Reveal } from "./fx/Motion";
 
+/** Closing call to action; the particle field becomes a slowly turning galaxy behind it. */
 export function CTABanner() {
   return (
-    <section className="py-24 md:py-32">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative overflow-hidden rounded-3xl p-10 md:p-16 text-center"
-          style={{ background: "var(--gradient-primary)" }}
+    <section
+      className="relative min-h-[90vh] flex items-center py-32"
+      {...particles("galaxy", { x: 0, y: -0.3, scale: 1.1, opacity: 0.85, tilt: 1.05 })}
+    >
+      <div className="shell text-center">
+        <SplitReveal
+          as="h2"
+          className="type-hero font-display font-semibold max-w-5xl mx-auto"
+          stagger={0.08}
         >
-          <div className="absolute inset-0 grid-pattern opacity-20" />
-          <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-
-          <div className="relative">
-            <h2 className="text-4xl md:text-6xl font-display font-semibold tracking-tight text-primary-foreground">
-              Ready to build something that lasts?
-            </h2>
-            <p className="mt-5 text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-              Tell us about your project. We'll come back within one business day with honest, useful next steps.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-2 bg-background text-foreground rounded-full px-7 py-4 font-semibold hover:scale-[1.03] transition-all shadow-2xl"
-              >
-                Start a project
-                <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition-transform" />
-              </Link>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 bg-background/10 backdrop-blur border border-background/20 text-primary-foreground rounded-full px-7 py-4 font-semibold hover:bg-background/20 transition-all"
-              >
-                Explore services
-              </Link>
-            </div>
-          </div>
-        </motion.div>
+          Ready to build something that lasts?
+        </SplitReveal>
+        <Reveal delay={0.3}>
+          <p className="mt-8 text-lg md:text-xl text-foreground/75 max-w-2xl mx-auto leading-relaxed">
+            Tell us about your project. We'll come back within one business day with honest, useful
+            next steps.
+          </p>
+        </Reveal>
+        <Reveal delay={0.45} className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          <Magnetic>
+            <Link
+              to="/contact"
+              className="group inline-flex items-center gap-2 bg-primary text-primary-foreground rounded-full pl-8 pr-7 py-5 text-lg font-semibold transition-shadow hover:shadow-[var(--shadow-glow)]"
+            >
+              Start a project
+              <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" />
+            </Link>
+          </Magnetic>
+          <Magnetic>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] backdrop-blur px-8 py-5 text-lg font-semibold transition-colors hover:border-primary/60 hover:bg-primary/10"
+            >
+              Explore services
+            </Link>
+          </Magnetic>
+        </Reveal>
       </div>
     </section>
   );

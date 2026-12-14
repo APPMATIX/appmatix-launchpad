@@ -1,6 +1,9 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent } from "@tanstack/react-router";
 
-import appCss from "../styles.css?url";
+import { useEffect } from "react";
+import { ParticleField } from "@/components/fx/ParticleField";
+import { startSmoothScroll } from "@/lib/smooth-scroll";
+import "../styles.css";
 
 function NotFoundComponent() {
   return (
@@ -28,19 +31,38 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Appmatix — Software studio for ambitious SMBs" },
-      { name: "description", content: "We build web apps, mobile experiences, and automation systems engineered by a senior team and shipped on a predictable timeline." },
+      {
+        name: "description",
+        content:
+          "We build web apps, mobile experiences, and automation systems engineered by a senior team and shipped on a predictable timeline.",
+      },
       { name: "author", content: "Appmatix" },
       { property: "og:title", content: "Appmatix — Software studio for ambitious SMBs" },
-      { property: "og:description", content: "We build web apps, mobile experiences, and automation systems engineered by a senior team and shipped on a predictable timeline." },
+      {
+        property: "og:description",
+        content:
+          "We build web apps, mobile experiences, and automation systems engineered by a senior team and shipped on a predictable timeline.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Appmatix — Software studio for ambitious SMBs" },
-      { name: "twitter:description", content: "We build web apps, mobile experiences, and automation systems engineered by a senior team and shipped on a predictable timeline." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5490d6d-0d50-4242-ae82-7477a888630a/id-preview-7379d660--45aa3aa1-1fb5-47da-8e4f-41476a6ccb4f.lovable.app-1777324176696.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5490d6d-0d50-4242-ae82-7477a888630a/id-preview-7379d660--45aa3aa1-1fb5-47da-8e4f-41476a6ccb4f.lovable.app-1777324176696.png" },
+      {
+        name: "twitter:description",
+        content:
+          "We build web apps, mobile experiences, and automation systems engineered by a senior team and shipped on a predictable timeline.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5490d6d-0d50-4242-ae82-7477a888630a/id-preview-7379d660--45aa3aa1-1fb5-47da-8e4f-41476a6ccb4f.lovable.app-1777324176696.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d5490d6d-0d50-4242-ae82-7477a888630a/id-preview-7379d660--45aa3aa1-1fb5-47da-8e4f-41476a6ccb4f.lovable.app-1777324176696.png",
+      },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -49,25 +71,20 @@ export const Route = createRootRoute({
       },
     ],
   }),
-  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
 });
 
-function RootShell({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className="dark">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
-
 function RootComponent() {
-  return <Outlet />;
+  useEffect(() => {
+    startSmoothScroll();
+  }, []);
+
+  return (
+    <>
+      <HeadContent />
+      <ParticleField />
+      <Outlet />
+    </>
+  );
 }

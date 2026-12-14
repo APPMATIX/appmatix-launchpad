@@ -1,39 +1,43 @@
-import { motion } from "framer-motion";
 import { type ReactNode } from "react";
+import { SplitReveal } from "./fx/Text";
+import { Reveal } from "./fx/Motion";
 
 export function SectionHeader({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
 }: {
   eyebrow?: string;
   title: ReactNode;
   description?: string;
   align?: "left" | "center";
 }) {
+  const center = align === "center";
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6 }}
-      className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
-    >
+    <div className={`max-w-4xl ${center ? "mx-auto text-center" : ""}`}>
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-medium tracking-wider uppercase text-primary mb-5">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-          {eyebrow}
-        </span>
+        <Reveal>
+          <p
+            className={`flex items-center gap-3 text-sm text-primary mb-6 ${center ? "justify-center" : ""}`}
+          >
+            <span className="h-px w-10 bg-primary/60" />
+            {eyebrow}
+          </p>
+        </Reveal>
       )}
-      <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold tracking-tight">
+      <SplitReveal as="h2" className="type-display font-display font-semibold">
         {title}
-      </h2>
+      </SplitReveal>
       {description && (
-        <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-          {description}
-        </p>
+        <Reveal delay={0.2}>
+          <p
+            className={`mt-7 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl ${center ? "mx-auto" : ""}`}
+          >
+            {description}
+          </p>
+        </Reveal>
       )}
-    </motion.div>
+    </div>
   );
 }

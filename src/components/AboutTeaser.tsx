@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { particles } from "@/lib/particles/bus";
+import { ScrollHighlight } from "./fx/Text";
+import { Counter, Reveal } from "./fx/Motion";
 
 const stats = [
   { n: "50+", l: "Projects shipped" },
@@ -11,61 +13,55 @@ const stats = [
 
 export function AboutTeaser() {
   return (
-    <section className="py-24 md:py-32">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-medium tracking-wider uppercase text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              About Appmatix Solutions
-            </span>
-            <h2 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-display font-semibold leading-tight">
-              A software company built by engineers, run for <span className="text-gradient">founders</span>.
-            </h2>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Appmatix Solutions is a full-service software company specializing in custom web applications, mobile applications, and end-to-end software services. Our mission is to help businesses innovate, grow, and streamline their operations through reliable, scalable, and user-friendly digital solutions.
+    <section
+      className="relative py-28 md:py-40"
+      {...particles("sphere", { x: 0.3, scale: 0.85, opacity: 0.35 })}
+    >
+      <div className="shell">
+        <Reveal>
+          <p className="flex items-center gap-3 text-sm text-primary mb-10">
+            <span className="h-px w-10 bg-primary/60" />
+            About Appmatix Solutions
+          </p>
+        </Reveal>
+
+        <ScrollHighlight as="h2" className="type-display font-display font-semibold max-w-5xl">
+          A software company built by engineers, run for{" "}
+          <span className="text-gradient">founders</span>.
+        </ScrollHighlight>
+
+        <div className="mt-20 grid lg:grid-cols-12 gap-14 lg:gap-10">
+          <Reveal className="lg:col-span-6 space-y-5">
+            <p className="text-lg md:text-xl text-foreground/85 leading-relaxed">
+              Appmatix Solutions is a full-service software company specializing in custom web
+              applications, mobile applications, and end-to-end software services. Our mission is to
+              help businesses innovate, grow, and streamline their operations through reliable,
+              scalable, and user-friendly digital solutions.
             </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              No offshore handoffs. No bait-and-switch. Just a tight team that takes ownership of your product and treats deadlines like promises.
+            <p className="text-muted-foreground leading-relaxed">
+              No offshore handoffs. No bait-and-switch. Just a tight team that takes ownership of
+              your product and treats deadlines like promises.
             </p>
             <Link
               to="/about"
-              className="mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
+              className="group inline-flex items-center gap-2 pt-3 text-primary font-semibold"
             >
-              Read our story <ArrowUpRight className="h-4 w-4" />
+              <span className="link-draw">Read our story</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
             </Link>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="grid grid-cols-2 gap-4"
-          >
-            {stats.map((s, i) => (
-              <motion.div
-                key={s.l}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="glass rounded-2xl p-8 text-center hover:border-primary/40 transition-all"
-              >
-                <div className="text-5xl md:text-6xl font-display font-bold text-gradient">
-                  {s.n}
-                </div>
-                <div className="mt-3 text-sm uppercase tracking-wider text-muted-foreground font-mono">
-                  {s.l}
-                </div>
-              </motion.div>
+          <Reveal className="lg:col-span-5 lg:col-start-8 grid grid-cols-2 border-t border-l hairline">
+            {stats.map((s) => (
+              <div key={s.l} className="border-r border-b hairline p-6 md:p-8">
+                <Counter
+                  value={s.n}
+                  className="block text-5xl md:text-6xl font-display font-semibold tracking-tight text-gradient"
+                />
+                <div className="mt-3 text-sm text-muted-foreground">{s.l}</div>
+              </div>
             ))}
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

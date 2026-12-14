@@ -91,7 +91,28 @@
     border-color: var(--color-border);
   }
   html {
-    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  ::selection {
+    background: oklch(0.7 0.16 232 / 0.35);
+    color: var(--color-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
   body {
     background-color: var(--color-background);
@@ -106,6 +127,30 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Film grain over everything: gives flat dark areas some texture. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.split-word {
+  will-change: transform;
 }
 
 @layer utilities {
@@ -131,4 +176,62 @@
       linear-gradient(90deg, oklch(1 0 0 / 0.04) 1px, transparent 1px);
     background-size: 60px 60px;
   }
+  /* Page width used by every section. */
+  .shell {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  /* Display type scale. */
+  .type-hero {
+    font-size: clamp(2.9rem, 7.2vw, 7.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .type-display {
+    font-size: clamp(2.4rem, 5.6vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .type-title {
+    font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .type-lead {
+    font-size: clamp(1.4rem, 2.6vw, 2.35rem);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px oklch(1 0 0 / 0.18);
+  }
+  .surface {
+    background:
+      linear-gradient(180deg, oklch(0.2 0.014 240 / 0.92), oklch(0.165 0.012 240 / 0.96));
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+  .hairline {
+    border-color: oklch(1 0 0 / 0.09);
+  }
+  /* Underline that draws in on hover. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Masks around split text: a little room below so descenders aren't clipped. */
+.split-word-mask,
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
